@@ -13,7 +13,9 @@ en el body se agrega un JSON
     "additionalneeds" : "Breakfast"
 }
 
+
 Scrip Java
+
 // Validar código de respuesta exitosa (200 OK en esta API específica)
 pm.test("Status code es 200", function () {
     pm.response.to.have.status(200);
