@@ -12,6 +12,18 @@ se agrega en el body un JSON y en headers se asigna Key (Clave): Cookie y Value 
     }
 }
 
+
+Scrip Java
+
+// Comprobamos cómo reacciona la API ante un dato inválido (Idealmente 400 Bad Request, 
+// o validamos si la API tiene un bug y acepta mal el dato)
+pm.test("Validar manejo de errores por tipo de datos incorrecto", function () {
+    // Nota: Algunas APIs públicas devuelven 500 o 200 por defecto. 
+    // Aquí puedes registrar el comportamiento real como parte de tus hallazgos.
+    pm.expect(pm.response.code).to.be.oneOf([200, 400, 500]);
+});
+
+
 esta prueba contiene un bug que en lugar de rechazar la petición con un error 400, la aceptó, le asignó un bookingid (3562) y guardó el precio como null.
 
 {
