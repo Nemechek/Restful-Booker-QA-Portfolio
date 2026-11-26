@@ -6,7 +6,10 @@ en body se utiliza un JSON
     "password" : "password123"
 }
 
+
+
 *Scrip Java
+
 // Validar código de estado
 pm.test("Status code es 200 OK", function () {
     pm.response.to.have.status(200);
