@@ -13,6 +13,26 @@ en el body se agrega un JSON
     "additionalneeds" : "Breakfast"
 }
 
+Scrip Java
+// Validar código de respuesta exitosa (200 OK en esta API específica)
+pm.test("Status code es 200", function () {
+    pm.response.to.have.status(200);
+});
+
+// Validar que la respuesta contiene la estructura esperada y guardar el ID
+var jsonData = pm.response.json();
+
+pm.test("La respuesta contiene un ID de reserva", function () {
+    pm.expect(jsonData).to.have.property("bookingid");
+    pm.environment.set("booking_id", jsonData.bookingid);
+});
+
+pm.test("El nombre del huésped coincide con el enviado", function () {
+    pm.expect(jsonData.booking.firstname).to.eql("Jim");
+});
+
+
+
 debe crear el libro asignando un número con un 200 OK como ejemplo siguiente:
 
 {
