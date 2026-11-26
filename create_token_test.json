@@ -6,6 +6,23 @@ en body se utiliza un JSON
     "password" : "password123"
 }
 
+*Scrip Java
+// Validar código de estado
+pm.test("Status code es 200 OK", function () {
+    pm.response.to.have.status(200);
+});
+
+// Validar que se recibió un token y guardarlo automáticamente
+var jsonData = pm.response.json();
+if (jsonData.token) {
+    pm.environment.set("token", jsonData.token);
+    console.log("Token guardado exitosamente: " + jsonData.token);
+} else {
+    pm.test("Error: No se encontró el token en la respuesta", function() {
+        pm.expect.fail("El campo token está ausente");
+    });
+}
+
 
 debe crear un roken con un 200 OK como este ejemplo
 
